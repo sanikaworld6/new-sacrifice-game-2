@@ -1,0 +1,114 @@
+[gd_scene load_steps=16 format=3 uid="uid://mnoici8135r5"]
+
+[ext_resource type="Texture2D" uid="uid://c1oif80sn5p16" path="res://Screenshot 2025-09-27 172758.png" id="1_42iaq"]
+[ext_resource type="Script" uid="uid://drkpqraopqgb1" path="res://pink_girl.gd" id="2_mtk2u"]
+[ext_resource type="Texture2D" uid="uid://dhqkyue8djbs" path="res://girl_4-removebg-preview (1).png" id="3_j4pel"]
+[ext_resource type="Texture2D" uid="uid://di11rhxj7v5t4" path="res://fencing_newclosed-removebg-preview.png" id="4_iqxea"]
+[ext_resource type="Texture2D" uid="uid://cjaytjiy1gw0x" path="res://girl2-removebg-preview (1).png" id="5_mtk2u"]
+[ext_resource type="Texture2D" uid="uid://b1bp8jlwybqx2" path="res://postion-removebg-preview (1).png" id="6_ob1vx"]
+[ext_resource type="Script" uid="uid://cvex5hm2r2cr3" path="res://potion.gd" id="7_mtk2u"]
+[ext_resource type="Texture2D" uid="uid://d3lqhegi7tbq5" path="res://fencing_newopen-removebg-preview.png" id="7_xinby"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ob1vx"]
+atlas = ExtResource("3_j4pel")
+region = Rect2(168, 0, 168, 231)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xinby"]
+atlas = ExtResource("3_j4pel")
+region = Rect2(336, 0, 168, 231)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4weo8"]
+atlas = ExtResource("3_j4pel")
+region = Rect2(168, 231, 168, 231)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfnn3"]
+atlas = ExtResource("3_j4pel")
+region = Rect2(0, 231, 168, 231)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_adj1i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ob1vx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xinby")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4weo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfnn3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l2f8a"]
+radius = 163.80693
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ob1vx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_iqxea")
+}],
+"loop": true,
+"name": &"Closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_xinby")
+}],
+"loop": true,
+"name": &"Open",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+position = Vector2(503, 458)
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(66.99998, -143)
+scale = Vector2(2.0352628, 2.0064726)
+texture = ExtResource("1_42iaq")
+metadata/_edit_lock_ = true
+
+[node name="Pink Girl" type="CharacterBody2D" parent="."]
+position = Vector2(142, 8)
+scale = Vector2(1.5476191, 1.443723)
+script = ExtResource("2_mtk2u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pink Girl" groups=["girl"]]
+position = Vector2(-320.16922, -108.18248)
+scale = Vector2(0.49615362, 0.49615362)
+sprite_frames = SubResource("SpriteFrames_adj1i")
+metadata/_edit_group_ = true
+
+[node name="Purple Girl" type="Sprite2D" parent="."]
+position = Vector2(197, -96)
+scale = Vector2(0.8291138, 0.7789698)
+texture = ExtResource("5_mtk2u")
+region_enabled = true
+region_rect = Rect2(174.43481, -9.375175, 158.21838, 233.43692)
+
+[node name="Potion" type="Sprite2D" parent="."]
+position = Vector2(296.25, -85.24997)
+scale = Vector2(0.26867807, 0.26867807)
+texture = ExtResource("6_ob1vx")
+script = ExtResource("7_mtk2u")
+
+[node name="Area2D" type="Area2D" parent="Potion"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Potion/Area2D"]
+position = Vector2(2.791504, 12.096069)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CircleShape2D_l2f8a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Potion"]
+position = Vector2(229.82889, -836.50305)
+scale = Vector2(2.5668938, 2.3907914)
+sprite_frames = SubResource("SpriteFrames_ob1vx")
+animation = &"Open"
